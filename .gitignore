@@ -1,0 +1,24 @@
+# Keil / CubeMX 生成物
+*.uvguix.*
+*.uvoptx
+*.uvprojx
+*.o
+*.d
+*.crf
+*.axf
+*.lst
+*.map
+*.htm
+*.lnp
+*.dep
+*.bak
+*.__i
+Objects/
+Listings/
+DebugConfig/
+RTE/
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
