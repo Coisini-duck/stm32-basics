@@ -1,6 +1,6 @@
 # 实验记录 01 · LED 闪烁（PC13）
 
-> 阶段 1 第 1 课 ｜ 2026-11-18 ｜ 板子未到（先跑通编译链）
+> 阶段 1 第 1 课 ｜ 2026-11-18 起草 ｜ **2026-11-22 上板实测 ✅**
 
 ## 1. 目标
 让蓝板板载 LED（**PC13**，低电平点亮）以 1 Hz 闪烁。
@@ -15,6 +15,17 @@
 | 时钟 | **64 MHz**（HSI 8M÷2×16；上 72 需切 HSE 8M×9，板子验证后再改） |
 | Debug | SYS → **Serial Wire**（必须，否则 ST-Link 只能烧一次） |
 | 引脚 | **PC13 = GPIO_Output**（推挽、低速、无上下拉） |
+
+## 2.5 接线（SWD 四线，板载 LED 不用外接）
+
+| ST-Link V2 | 蓝板 SWD 排针 |
+|---|---|
+| 3V3 | 3V3 |
+| SWDIO | SWDIO（DIO） |
+| SWCLK | SWCLK（CLK） |
+| GND | GND |
+
+> 只接这 4 根：不接 5V、不接 RST。插反/接触不良的报错是 `No target connected`。
 
 ## 3. 关键代码位置
 - `Core/Src/main.c:159` — `HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);`
@@ -50,7 +61,10 @@ HAL_Delay(500);
 2. **HCLK 输 72 自动算出 64** —— 因为 PLL 源默认是 **HSI**（8M÷2=4M，×16 最多 64M）。要 72 必须把 PLL Source 切到 **HSE** 并把 PLLMul 设 **X9**
 
 ## 6. 下一步
-- [ ] 板子到货：先只插 ST-Link USB，确认设备管理器出现 `STLink dongle` 无感叹号
-- [ ] 再接板子 → CubeIDE 点 Run（绿灯三角）→ 灯应 1 Hz 闪
-- [ ] 读代码三处：`MX_GPIO_Init()`、`while(1)`、`SystemClock_Config()`
-- [ ] 想练手：在 `while(1)` 里加 `HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13); HAL_Delay(500);`
+
+- [x] ST-Link 识别、板子 3.29 V、Device ID 0x410 / 64 KB 正确
+- [x] CubeIDE Run → PC13 灯 1 Hz 闪（2026-11-22 10:55）
+- [x] 读代码三处：`MX_GPIO_Init()`、`while(1)`、`SystemClock_Config()`
+- [x] 加 `HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13); HAL_Delay(500);`
+
+→ 下一站：实验 02（时钟切 72 MHz，HSE ×9）
